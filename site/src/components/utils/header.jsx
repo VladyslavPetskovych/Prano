@@ -4,6 +4,7 @@ import Dropdown from "./dropdown";
 import { BurgerMenu } from "./burgerMenu";
 import { useSelector } from "react-redux";
 import logo from "../../assets/logo/prano_logo_no_bg.png";
+import { HeaderSnow, SantaHat } from "./christmasDecor";
 
 function Header() {
   const [opened, setOpened] = useState(false);
@@ -32,8 +33,12 @@ function Header() {
         opened ? "bg-Ndark" : "bg-Ndark"
       }`}
     >
-      <Link to="/" onClick={() => setOpened(false)}>
-        <img src={logo} alt="Prano — на головну" className="h-12 pt-1 object-contain" />
+      <HeaderSnow />
+      <Link to="/" onClick={() => setOpened(false)} className="pt-1">
+        <span className="relative block">
+          <img src={logo} alt="Prano — на головну" className="h-11 object-contain" />
+          <SantaHat />
+        </span>
       </Link>
 
       <div className="hidden md:flex items-center space-x-5 text-xl">

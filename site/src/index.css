@@ -124,3 +124,27 @@ body.loading {
     transform: rotate(360deg);
   }
 }
+
+/* Сніг у шапці сайту (christmasDecor.jsx) */
+@keyframes header-snowfall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift, 0), 5rem, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: header-snowfall linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-snow {
+    display: none;
+  }
+}
